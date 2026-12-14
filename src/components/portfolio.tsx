@@ -2,13 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowDown, ArrowUpRight, Instagram, Mail, MessageCircle, X } from "lucide-react";
-import marskinLogo from "@/assets/marskin-logo.jpg.asset.json";
-import deomarPortrait from "@/assets/deomar-portrait.jpg.asset.json";
-import portraitStudy from "@/assets/gallery-portrait-study.jpg.asset.json";
-import benchStudy from "@/assets/gallery-bench-study.jpg.asset.json";
-import streetMural from "@/assets/gallery-street-mural.jpg.asset.json";
-import pinkStudy from "@/assets/gallery-pink-study.jpg.asset.json";
-import monochromeStudy from "@/assets/gallery-monochrome-study.jpg.asset.json";
 
 const name = "Deomar Manuel Panzo";
 const nameLines = ["Deomar Manuel", "Panzo"];
@@ -16,31 +9,31 @@ const roleLines = ["Design gráfico", "Ilustração", "Audiovisual e Multimédia
 const contactCopy = "Vamos trabalhar juntos?";
 const galleryImages = [
   {
-    src: portraitStudy.url,
+    src: "/images/gallery-dark-portrait.jpg",
     alt: "Composição gráfica com retrato a preto e branco.",
     width: 872,
     height: 521,
   },
   {
-    src: benchStudy.url,
+    src: "/images/gallery-bench-study.jpg",
     alt: "Composição fotográfica a preto e branco com figura sentada.",
     width: 1920,
     height: 1080,
   },
   {
-    src: streetMural.url,
+    src: "/images/gallery-lisbon-mural.jpg",
     alt: "Fotografia de uma rua com um mural colorido.",
     width: 1920,
     height: 1279,
   },
   {
-    src: pinkStudy.url,
+    src: "/images/gallery-pink-study.jpg",
     alt: "Retrato desfocado com marcas cor-de-rosa sobre a imagem.",
     width: 1920,
     height: 1279,
   },
   {
-    src: monochromeStudy.url,
+    src: "/images/gallery-monochrome-study.jpg",
     alt: "Composição a preto e branco com retrato central e sobreposições.",
     width: 1920,
     height: 1080,
@@ -261,7 +254,7 @@ export function Portfolio() {
                       key={`${line}-${letter}-${index}`}
                       style={{ animationDelay: `${index * 0.045}s` }}
                     >
-                      {letter}
+                      {letter === " " ? "\u00a0" : letter}
                     </span>
                   ))}
                 </span>
@@ -273,14 +266,6 @@ export function Portfolio() {
                 <span className={`role-caret${roleAnimating ? " is-playing" : ""}`} />
               </p>
               <span className="sr-only">{roleLines.join(". ")}</span>
-              <button
-                className="role-animation-toggle"
-                type="button"
-                disabled={reducedMotion}
-                onClick={() => setRoleAnimating((playing) => !playing)}
-              >
-                {roleAnimating ? "Pausar animação" : "Reproduzir animação"}
-              </button>
             </div>
           </div>
           <a className="scroll-cue" href="#sobre">
@@ -305,7 +290,7 @@ export function Portfolio() {
             <figure className="portrait-card" data-reveal="mask">
               <img
                 className="portrait-image"
-                src={deomarPortrait.url}
+                src="/images/deomar-portrait.jpg"
                 alt="Retrato de Deomar ao ar livre."
                 width={900}
                 height={1600}
@@ -332,9 +317,9 @@ export function Portfolio() {
               rel="noreferrer"
             >
               <div className="project-art blog-art" aria-hidden="true">
+                <img className="blog-photo" src="/images/deomar-portrait.jpg" alt="" width={900} height={1600} loading="lazy" />
                 <span className="project-art-small">Caderno de autora</span>
                 <span className="project-art-title">Deomar<br />Panzo</span>
-                <span className="project-art-line" />
               </div>
               <div className="project-card-copy">
                 <div>
@@ -348,7 +333,7 @@ export function Portfolio() {
 
             <Link className="project-card project-card-marskin" data-reveal="slide" to="/marskin">
               <div className="project-art marskin-art" aria-hidden="true">
-                <img className="marskin-logo" src={marskinLogo.url} alt="" width={1920} height={1357} />
+                <img className="marskin-logo" src="/images/marskin-logo.jpg" alt="" width={1920} height={1357} />
               </div>
               <div className="project-card-copy">
                 <div>

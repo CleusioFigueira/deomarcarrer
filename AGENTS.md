@@ -31,3 +31,4 @@ use the editor.
 
 ## Portfolio architecture
 - Keep the portfolio sections in `src/components/portfolio.tsx` and standalone pages in `src/routes`; this separates shared presentation from route metadata and lets the Marskin placeholder be replaced independently.
+- Store every image as a real file in `public/images` and reference it as `/images/...`; do not use `.asset.json` pointers or `/__l5e/` URLs, because they fail on Vercel.
