@@ -16,17 +16,18 @@
 .msk-reserve { visibility: hidden; }
 .msk-typed { position: absolute; inset: 0; }
 .msk-lineup { display: flex; width: min(100%, 560px); align-items: flex-end; margin-top: 44px; }
-.msk-lineup .msk-vessel { flex: 1; min-width: 0; animation: msk-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.msk-lineup .msk-vessel { flex: 0 0 34%; margin: 0 -4.5%; min-width: 0; animation: msk-rise .9s cubic-bezier(.2,.7,.2,1) both; }
 .msk-lineup .msk-vessel:nth-child(2) { animation-delay: .12s; }
 .msk-lineup .msk-vessel:nth-child(3) { animation-delay: .24s; }
 .msk-lineup .msk-vessel:nth-child(4) { animation-delay: .36s; }
 
 .msk-journey { padding: 90px 0; }
 .msk-stage > h2 { padding: 0 20px; text-align: center; }
-.msk-slide { display: flex; flex-direction: column; align-items: center; padding: 44px 26px 0; text-align: center; }
+.msk-slide { display: flex; flex-direction: column; align-items: center; padding: 18px 26px 0; text-align: center; }
 .msk-slide p { max-width: 34ch; }
-.msk-pair { display: flex; width: min(100%, 460px); height: min(36svh, 280px); align-items: center; margin-bottom: 26px; }
-.msk-pair svg { width: 50%; height: 100%; }
+/* Edges fade into the black page so the render has no visible frame. */
+.msk-scene { display: block; width: min(100%, 520px, 50svh); height: auto; margin-bottom: 14px; mask-image: radial-gradient(closest-side, #000 68%, transparent 100%); }
+.msk-vessel { height: auto; }
 .msk-journey.is-pinned { height: 400vh; padding: 0; }
 .is-pinned .msk-stage { position: sticky; top: 0; display: flex; height: 100svh; flex-direction: column; justify-content: center; overflow: hidden; }
 .is-pinned .msk-track { display: flex; width: 400vw; will-change: transform; }
@@ -44,7 +45,6 @@
 .msk-steps li { display: grid; grid-template-columns: 108px 1fr; gap: 18px; align-items: center; animation: msk-rise .6s both; }
 .msk-steps li:nth-child(2) { animation-delay: .12s; }
 .msk-steps li:nth-child(3) { animation-delay: .24s; }
-.msk-ritual.is-manha .msk-vessel { filter: drop-shadow(0 0 1px #000); }
 
 .msk-explore { padding: 90px 0; text-align: center; }
 .msk-explore .msk-tabs { justify-content: center; }
@@ -53,18 +53,18 @@
 .msk .msk-dot { position: absolute; width: 26px; height: 26px; padding: 0; border: 6px solid var(--black); border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 1px var(--cream); }
 .msk .msk-dot[aria-pressed="true"] { background: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
 .msk-dot span { position: absolute; top: 50%; translate: 0 -50%; font-size: .75rem; white-space: nowrap; }
-.msk-dot.is-origin { top: 28%; left: 17%; }
+.msk-dot.is-origin { top: 40%; left: 27%; }
 .msk-dot.is-origin span { right: 26px; }
-.msk-dot.is-texture { top: 48%; right: 15%; }
+.msk-dot.is-texture { top: 60%; right: 27%; }
 .msk-dot.is-texture span { left: 24px; }
-.msk-dot.is-use { top: 74%; left: 17%; }
+.msk-dot.is-use { top: 80%; left: 27%; }
 .msk-dot.is-use span { right: 26px; }
 
 .msk-quiz { padding: 90px 0; background: var(--blue); color: var(--black); text-align: center; }
 .msk-question { margin-top: 30px; animation: msk-rise .45s both; }
 .msk-answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 440px; margin: 22px auto 0; }
 .msk-result { display: flex; flex-direction: column; align-items: center; margin-top: 26px; animation: msk-rise .5s both; }
-.msk-result .msk-vessel { width: 170px; filter: drop-shadow(0 0 1px #000); }
+.msk-result .msk-vessel { width: 170px; }
 .msk-result a { margin-top: 22px; padding: 13px 24px; border-radius: 99px; background: var(--black); color: var(--cream); text-decoration: none; }
 .msk-result button { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; border: 0; background: none; }
 

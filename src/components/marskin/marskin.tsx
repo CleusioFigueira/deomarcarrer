@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, MessageCircle, Moon, RotateCcw, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { Plant, Vessel, products, type ProductId } from "./art";
+import { Vessel, products, type ProductId } from "./products";
 
 const headline = "Cuidado que começa na árvore.";
 
@@ -90,10 +90,13 @@ function Journey() {
         <div className="msk-track" ref={track}>
           {products.map((p) => (
             <article className="msk-slide" key={p.id}>
-              <div className="msk-pair">
-                <Plant id={p.id} color={p.color} />
-                <Vessel id={p.id} color={p.color} />
-              </div>
+              <img
+                className="msk-scene"
+                src={`/images/marskin-${p.id}-origem.webp`}
+                alt={`${p.name} com ${p.ingredient.toLowerCase()}`}
+                width={800}
+                height={760}
+              />
               <h3>{p.ingredient}</h3>
               <p>{p.origin}</p>
             </article>
@@ -122,7 +125,7 @@ function Ritual() {
         <ol className="msk-steps" key={time}>
           {rituals[time].map(({ id, step }) => (
             <li key={id}>
-              <Vessel id={id} color={find(id).color} />
+              <Vessel id={id} />
               <div>
                 <h3>{step}</h3>
                 <p>{find(id).name}</p>
@@ -155,7 +158,7 @@ function Explore({ selected, onSelect }: { selected: ProductId; onSelect: (id: P
         ))}
       </div>
       <div className="msk-hotspots" key={selected}>
-        <Vessel id={selected} color={product.color} />
+        <Vessel id={selected} />
         {points.map((item) => (
           <button
             key={item.key}
@@ -209,7 +212,7 @@ function Quiz({ onResult }: { onResult: (id: ProductId) => void }) {
         ) : (
           result && (
             <div className="msk-result" role="status">
-              <Vessel id={result} color={find(result).color} />
+              <Vessel id={result} />
               <h3>{find(result).name}</h3>
               <p>{find(result).use}</p>
               <a href="#encomenda" onClick={() => onResult(result)}>
@@ -307,7 +310,7 @@ export function MarskinPage() {
         </h1>
         <div className="msk-lineup">
           {products.map((p) => (
-            <Vessel key={p.id} id={p.id} color={p.color} />
+            <Vessel key={p.id} id={p.id} />
           ))}
         </div>
       </section>
