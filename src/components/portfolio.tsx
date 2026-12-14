@@ -56,9 +56,25 @@ export function Portfolio() {
   const [roleAnimating, setRoleAnimating] = useState(false);
   const [contactStarted, setContactStarted] = useState(false);
   const [contactText, setContactText] = useState("");
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [selectedImage, setSelectedImage] = useState<(typeof galleryImages)[number] | null>(null);
   const roleCursor = useRef({ roleIndex: 0, characterIndex: 0, deleting: false });
   const contactTitleRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (!reducedMotion) return;
+    setRoleAnimating(false);
+    setRoleText(roleLines[0] ?? "");
+    if (contactStarted) setContactText(contactCopy);
+  }, [reducedMotion, contactStarted]);
 
   useEffect(() => {
     if (!introFinished) return;
@@ -134,7 +150,7 @@ export function Portfolio() {
   }, [introFinished]);
 
   useEffect(() => {
-    if (!introFinished || !roleAnimating) return;
+    if (!introFinished || !roleAnimating || reducedMotion) return;
 
     let timer: number | undefined;
     const tick = () => {
@@ -170,12 +186,12 @@ export function Portfolio() {
     return () => {
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [introFinished, roleAnimating]);
+  }, [introFinished, roleAnimating, reducedMotion]);
 
   useEffect(() => {
     if (!contactStarted) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (reducedMotion) {
       setContactText(contactCopy);
       return;
     }
@@ -193,7 +209,7 @@ export function Portfolio() {
     return () => {
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [contactStarted]);
+  }, [contactStarted, reducedMotion]);
 
   const skipIntro = () => {
     setIntroVisible(false);
@@ -221,7 +237,7 @@ export function Portfolio() {
         </a>
         <nav className="primary-nav" aria-label="Navegação principal">
           <a href="#sobre">Sobre</a>
-          <a href="#projectos">Projectos</a>
+          <a href="#projetos">Projetos</a>
           <a href="#galeria">Galeria</a>
           <a href="#contacto">Contacto</a>
         </nav>
@@ -260,6 +276,7 @@ export function Portfolio() {
               <button
                 className="role-animation-toggle"
                 type="button"
+                disabled={reducedMotion}
                 onClick={() => setRoleAnimating((playing) => !playing)}
               >
                 {roleAnimating ? "Pausar animação" : "Reproduzir animação"}
@@ -299,7 +316,7 @@ export function Portfolio() {
           </div>
         </section>
 
-        <section className="projects-section section-shell" id="projectos" aria-labelledby="projects-title">
+        <section className="projects-section section-shell" id="projetos" aria-labelledby="projects-title">
           <div className="section-heading" data-reveal="rise">
             <p className="section-kicker">Trabalhos selecionados</p>
             <h2 className="section-title" id="projects-title">
@@ -331,7 +348,7 @@ export function Portfolio() {
 
             <Link className="project-card project-card-marskin" data-reveal="slide" to="/marskin">
               <div className="project-art marskin-art" aria-hidden="true">
-                <img className="marskin-logo" src={marskinLogo.url} alt="Logótipo Marskin Cosméticos" width={1920} height={1357} />
+                <img className="marskin-logo" src={marskinLogo.url} alt="" width={1920} height={1357} />
               </div>
               <div className="project-card-copy">
                 <div>
