@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the portfolio sections in `src/components/portfolio.tsx` and standalone pages in `src/routes`; this separates shared presentation from route metadata and lets the Marskin placeholder be replaced independently.
