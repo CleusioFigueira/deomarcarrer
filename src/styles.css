@@ -229,17 +229,6 @@
 .lightbox-image { display: block; width: 100%; max-height: min(60svh, 640px); margin-top: 8px; object-fit: contain; }
 .lightbox-close { display: inline-flex; width: fit-content; align-items: center; gap: 7px; margin-top: 7px; padding: 8px 0; border: 0; background: transparent; color: var(--foreground); cursor: pointer; }
 
-.marskin-page { display: flex; min-height: 100svh; flex-direction: column; }
-.marskin-header { display: flex; width: min(100% - 32px, 1120px); justify-content: space-between; gap: 14px; align-items: center; margin: 0 auto; padding: 22px 0; border-bottom: 1px solid var(--border); }
-.back-link { color: var(--muted-foreground); font-size: 0.84rem; text-decoration: none; }
-.back-link:hover { color: var(--foreground); }
-.marskin-header-label { color: var(--muted-foreground); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
-.marskin-main { display: grid; width: min(100% - 32px, 920px); flex: 1; align-content: center; justify-items: start; margin: 0 auto; padding: 80px 0; }
-.marskin-main h1 { margin: 14px 0 0; font-family: var(--font-display); font-size: clamp(4rem, 17vw, 9rem); font-weight: 800; letter-spacing: -0.09em; line-height: 0.92; }
-.marskin-description { max-width: 560px; margin: 23px 0 0; color: var(--muted-foreground); font-size: clamp(1rem, 2.7vw, 1.25rem); line-height: 1.65; }
-.marskin-note { display: flex; max-width: 600px; margin-top: 58px; padding: 18px 20px; border-left: 2px solid var(--primary); background: var(--secondary); }
-.marskin-note p { margin: 0; color: var(--muted-foreground); font-size: 0.88rem; line-height: 1.6; }
-.marskin-footer { width: min(100% - 32px, 1120px); margin: 0 auto; padding: 22px 0; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.75rem; }
 
 [data-reveal] { opacity: 1; transition: opacity 760ms ease, transform 760ms cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 850ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 [data-reveal="rise"].reveal-ready:not(.is-visible) { opacity: 0; transform: translateY(26px); }

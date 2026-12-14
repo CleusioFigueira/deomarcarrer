@@ -1,0 +1,85 @@
+.msk { --black: #000; --cream: #f5eedf; --blue: #92afc9; background: var(--black); color: var(--cream); overflow-x: clip; font-family: "Work Sans", sans-serif; }
+.msk h1, .msk h2, .msk h3 { margin: 0; font-family: "Italiana", serif; font-weight: 400; line-height: 1.08; }
+.msk h2 { font-size: clamp(2.4rem, 10vw, 4.6rem); }
+.msk h3 { font-size: clamp(1.7rem, 6vw, 2.4rem); }
+.msk p { margin: 8px 0 0; line-height: 1.65; }
+.msk button, .msk select { font: inherit; color: inherit; cursor: pointer; }
+.msk :focus-visible { outline: 2px solid var(--blue); }
+.msk-shell { width: min(100% - 40px, 900px); margin: 0 auto; }
+.msk-header { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 20px; font-size: .85rem; }
+.msk-header a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+
+.msk-hero { display: flex; min-height: 100svh; flex-direction: column; align-items: center; justify-content: center; padding: 76px 20px 32px; text-align: center; }
+.msk-logo { width: min(100%, 720px); aspect-ratio: 2.5; overflow: hidden; animation: msk-pull 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.msk-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.msk-hero h1 { position: relative; max-width: 14ch; margin-top: 26px; font-size: clamp(2.1rem, 9vw, 4rem); }
+.msk-reserve { visibility: hidden; }
+.msk-typed { position: absolute; inset: 0; }
+.msk-lineup { display: flex; width: min(100%, 560px); align-items: flex-end; margin-top: 44px; }
+.msk-lineup .msk-vessel { flex: 1; min-width: 0; animation: msk-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.msk-lineup .msk-vessel:nth-child(2) { animation-delay: .12s; }
+.msk-lineup .msk-vessel:nth-child(3) { animation-delay: .24s; }
+.msk-lineup .msk-vessel:nth-child(4) { animation-delay: .36s; }
+
+.msk-journey { padding: 90px 0; }
+.msk-stage > h2 { padding: 0 20px; text-align: center; }
+.msk-slide { display: flex; flex-direction: column; align-items: center; padding: 44px 26px 0; text-align: center; }
+.msk-slide p { max-width: 34ch; }
+.msk-pair { display: flex; width: min(100%, 460px); height: min(36svh, 280px); align-items: center; margin-bottom: 26px; }
+.msk-pair svg { width: 50%; height: 100%; }
+.msk-journey.is-pinned { height: 400vh; padding: 0; }
+.is-pinned .msk-stage { position: sticky; top: 0; display: flex; height: 100svh; flex-direction: column; justify-content: center; overflow: hidden; }
+.is-pinned .msk-track { display: flex; width: 400vw; will-change: transform; }
+.is-pinned .msk-slide { width: 100vw; }
+.msk-progress { display: none; }
+.is-pinned .msk-progress { display: block; width: min(60%, 320px); height: 2px; margin: 34px auto 0; background: var(--blue); transform: scaleX(var(--progress, 0)); }
+
+.msk-ritual { padding: 90px 0; transition: background-color .7s, color .7s; }
+.msk-ritual.is-manha { background: var(--cream); color: var(--black); }
+.msk-ritual.is-noite { background: #0d1a2b; color: var(--cream); }
+.msk-switch, .msk-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0; }
+.msk-switch button, .msk-tabs button, .msk-answers button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1px solid currentColor; border-radius: 99px; background: transparent; }
+.msk-switch button[aria-pressed="true"], .msk-tabs button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: var(--black); }
+.msk-steps { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; }
+.msk-steps li { display: grid; grid-template-columns: 108px 1fr; gap: 18px; align-items: center; animation: msk-rise .6s both; }
+.msk-steps li:nth-child(2) { animation-delay: .12s; }
+.msk-steps li:nth-child(3) { animation-delay: .24s; }
+.msk-ritual.is-manha .msk-vessel { filter: drop-shadow(0 0 1px #000); }
+
+.msk-explore { padding: 90px 0; text-align: center; }
+.msk-explore .msk-tabs { justify-content: center; }
+.msk-hotspots { position: relative; width: min(100%, 330px); margin: 0 auto 26px; animation: msk-rise .5s both; }
+.msk-hotspots .msk-vessel { display: block; width: 74%; margin: 0 auto; }
+.msk .msk-dot { position: absolute; width: 26px; height: 26px; padding: 0; border: 6px solid var(--black); border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 1px var(--cream); }
+.msk .msk-dot[aria-pressed="true"] { background: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+.msk-dot span { position: absolute; top: 50%; translate: 0 -50%; font-size: .75rem; white-space: nowrap; }
+.msk-dot.is-origin { top: 28%; left: 17%; }
+.msk-dot.is-origin span { right: 26px; }
+.msk-dot.is-texture { top: 48%; right: 15%; }
+.msk-dot.is-texture span { left: 24px; }
+.msk-dot.is-use { top: 74%; left: 17%; }
+.msk-dot.is-use span { right: 26px; }
+
+.msk-quiz { padding: 90px 0; background: var(--blue); color: var(--black); text-align: center; }
+.msk-question { margin-top: 30px; animation: msk-rise .45s both; }
+.msk-answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 440px; margin: 22px auto 0; }
+.msk-result { display: flex; flex-direction: column; align-items: center; margin-top: 26px; animation: msk-rise .5s both; }
+.msk-result .msk-vessel { width: 170px; filter: drop-shadow(0 0 1px #000); }
+.msk-result a { margin-top: 22px; padding: 13px 24px; border-radius: 99px; background: var(--black); color: var(--cream); text-decoration: none; }
+.msk-result button { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; border: 0; background: none; }
+
+.msk-order { display: flex; max-width: 480px; flex-direction: column; padding: 90px 0; }
+.msk-order label { margin: 28px 0 8px; font-size: .85rem; }
+.msk-order select { min-height: 50px; padding: 0 12px; border: 1px solid var(--blue); border-radius: 10px; background: var(--black); }
+.msk .msk-send { display: flex; min-height: 52px; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; border: 0; border-radius: 99px; background: var(--cream); color: var(--black); }
+.msk-chat { margin-top: 24px; animation: msk-rise .4s both; }
+.msk-chat p:first-child { margin-left: auto; padding: 12px 16px; border-radius: 16px 16px 2px 16px; background: var(--blue); color: var(--black); }
+.msk-chat p:last-child { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: .85rem; }
+.msk-footer { padding: 30px 20px; border-top: 1px solid #333; font-size: .8rem; text-align: center; }
+
+@keyframes msk-pull { from { opacity: 0; transform: scale(1.7); filter: blur(10px); } }
+@keyframes msk-rise { from { opacity: 0; transform: translateY(28px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .msk *, .msk { animation: none !important; transition: none !important; }
+}

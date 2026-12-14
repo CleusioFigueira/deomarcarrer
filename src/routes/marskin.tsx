@@ -1,43 +1,24 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+
+import { MarskinPage } from "@/components/marskin/marskin";
+import marskinCss from "@/components/marskin/marskin.css?url";
+
+const description = "Marca fictícia de cosméticos com ingredientes africanos, criada num trabalho do curso.";
 
 export const Route = createFileRoute("/marskin")({
   head: () => ({
     meta: [
-      { title: "Marskin | Deomar Manuel Panzo" },
-      {
-        name: "description",
-        content: "Página provisória do projeto académico Marskin, uma marca fictícia de cosméticos.",
-      },
-      { property: "og:title", content: "Marskin | Deomar Manuel Panzo" },
-      {
-        property: "og:description",
-        content: "Página provisória do projeto académico Marskin, uma marca fictícia de cosméticos.",
-      },
+      { title: "Marskin Cosméticos" },
+      { name: "description", content: description },
+      { property: "og:title", content: "Marskin Cosméticos" },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "stylesheet", href: marskinCss },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Italiana&display=swap" },
     ],
   }),
   component: MarskinPage,
 });
-
-function MarskinPage() {
-  return (
-    <main className="marskin-page">
-      <header className="marskin-header">
-        <Link className="back-link" to="/">
-          Voltar ao portfólio
-        </Link>
-        <span className="marskin-header-label">Projeto de curso</span>
-      </header>
-      <section className="marskin-main" aria-labelledby="marskin-title">
-        <p className="section-kicker">Marca fictícia de cosméticos</p>
-        <h1 id="marskin-title">Marskin</h1>
-        <p className="marskin-description">Marca de cosméticos fictícia criada num trabalho do curso.</p>
-        <div className="marskin-note">
-          <p>Esta página é provisória. O conteúdo do projeto será acrescentado mais tarde.</p>
-        </div>
-      </section>
-      <footer className="marskin-footer">Deomar Manuel Panzo</footer>
-    </main>
-  );
-}
