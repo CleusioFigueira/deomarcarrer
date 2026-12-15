@@ -10,7 +10,7 @@ Secções:
 
 3. Sobre: "Sou angolana e vivo em Portugal. Estudei Design Gráfico na Escola Profissional de Braga entre 2023 e 2026, onde fiz dois estágios. Agora estudo Audiovisual e Multimédia." Foto revelada por máscara.
 
-4. Projectos: Blog (https://deomarpanzoblog.lovable.app), "O meu site de autora, com os livros e ilustrações." Marskin (rota /marskin), "Marca de cosméticos fictícia criada num trabalho do curso." Por agora, /marskin é uma página provisória.
+4. Projectos: Blog (https://deomarpanzoblog.vercel.app), "O meu site de autora, com os livros e ilustrações." Marskin (rota /marskin), "Marca de cosméticos fictícia criada num trabalho do curso." Por agora, /marskin é uma página provisória.
 
 5. Galeria em tira de filme, com ampliação ao tocar. Usa espaços reservados até eu enviar as fotos.
 
@@ -18,7 +18,7 @@ Secções:
 
 As secções aparecem com o scroll, com animações variadas e fluidas. Desenha primeiro para telemóvel. Respeita a preferência de movimento reduzido. Não inventes prémios, clientes nem experiências.
 
-Identidade visual do blog referenciado (projecto "Deomar Panzo: Literary Echoes", https://deomarpanzoblog.lovable.app), copiada do seu src/styles.css e src/routes/__root.tsx:
+Identidade visual do blog referenciado (projecto "Deomar Panzo: Literary Echoes", https://deomarpanzoblog.vercel.app), copiada do seu src/styles.css e src/routes/__root.tsx:
 
 Fontes (Google Fonts): https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap
 --font-sans: "Work Sans", sans-serif; --font-display: "Poppins", sans-serif; --font-hand: "Patrick Hand", cursive;

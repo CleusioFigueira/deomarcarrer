@@ -312,7 +312,7 @@ export function Portfolio() {
             <a
               className="project-card project-card-blog"
               data-reveal="slide"
-              href="https://deomarpanzoblog.lovable.app"
+              href="https://deomarpanzoblog.vercel.app"
               target="_blank"
               rel="noreferrer"
             >
