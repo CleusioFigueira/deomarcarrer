@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://deomarcarrer.vercel.app/sitemap.xml

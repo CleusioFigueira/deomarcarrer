@@ -298,7 +298,7 @@ export function MarskinPage() {
 
       <section className="msk-hero" aria-labelledby="msk-title">
         <div className="msk-logo">
-          <img src="/images/marskin-logo.jpg" alt="Marskin Cosméticos" width={1920} height={1357} />
+          <img src="/images/marskin-logo.webp" alt="Marskin Cosméticos" width={1600} height={1131} />
         </div>
         <h1 id="msk-title" aria-label={headline}>
           <span className="msk-reserve" aria-hidden="true">

@@ -9,34 +9,34 @@ const roleLines = ["Design gráfico", "Ilustração", "Audiovisual e Multimédia
 const contactCopy = "Vamos trabalhar juntos?";
 const galleryImages = [
   {
-    src: "/images/gallery-dark-portrait.jpg",
+    src: "/images/gallery-dark-portrait.webp",
     alt: "Composição gráfica com retrato a preto e branco.",
     width: 872,
     height: 521,
   },
   {
-    src: "/images/gallery-bench-study.jpg",
+    src: "/images/gallery-bench-study.webp",
     alt: "Composição fotográfica a preto e branco com figura sentada.",
-    width: 1920,
-    height: 1080,
+    width: 1600,
+    height: 900,
   },
   {
-    src: "/images/gallery-lisbon-mural.jpg",
+    src: "/images/gallery-lisbon-mural.webp",
     alt: "Fotografia de uma rua com um mural colorido.",
-    width: 1920,
-    height: 1279,
+    width: 1600,
+    height: 1066,
   },
   {
-    src: "/images/gallery-pink-study.jpg",
+    src: "/images/gallery-pink-study.webp",
     alt: "Retrato desfocado com marcas cor-de-rosa sobre a imagem.",
-    width: 1920,
-    height: 1279,
+    width: 1600,
+    height: 1066,
   },
   {
-    src: "/images/gallery-monochrome-study.jpg",
+    src: "/images/gallery-monochrome-study.webp",
     alt: "Composição a preto e branco com retrato central e sobreposições.",
-    width: 1920,
-    height: 1080,
+    width: 1600,
+    height: 900,
   },
 ];
 
@@ -224,6 +224,10 @@ export function Portfolio() {
         </div>
       )}
 
+      <a className="skip-link" href="#conteudo">
+        Saltar para o conteúdo
+      </a>
+
       <header className="site-header">
         <a className="site-name" href="#inicio" aria-label="Deomar Panzo, início">
           Deomar Panzo
@@ -236,7 +240,7 @@ export function Portfolio() {
         </nav>
       </header>
 
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <section className="hero-section" id="inicio" aria-labelledby="hero-title">
           <div className="hero-decoration" aria-hidden="true">
             <span className="hero-orbit" />
@@ -244,7 +248,6 @@ export function Portfolio() {
             <span className="hero-vertical-note">PORTFÓLIO</span>
           </div>
           <div className="hero-copy">
-            <p className="hero-kicker">Design · Ilustração · Audiovisual</p>
             <h1 className="hero-title" id="hero-title" aria-label={name}>
               {nameLines.map((line) => (
                 <span className="hero-name-line" key={line} aria-hidden="true">
@@ -290,13 +293,12 @@ export function Portfolio() {
             <figure className="portrait-card" data-reveal="mask">
               <img
                 className="portrait-image"
-                src="/images/deomar-portrait.jpg"
+                src="/images/deomar-portrait.webp"
                 alt="Retrato de Deomar ao ar livre."
                 width={900}
                 height={1600}
                 loading="lazy"
               />
-              <figcaption>Retrato</figcaption>
             </figure>
           </div>
         </section>
@@ -317,7 +319,7 @@ export function Portfolio() {
               rel="noreferrer"
             >
               <div className="project-art blog-art" aria-hidden="true">
-                <img className="blog-photo" src="/images/deomar-portrait.jpg" alt="" width={900} height={1600} loading="lazy" />
+                <img className="blog-photo" src="/images/deomar-portrait.webp" alt="" width={900} height={1600} loading="lazy" />
                 <span className="project-art-small">Caderno de autora</span>
                 <span className="project-art-title">Deomar<br />Panzo</span>
               </div>
@@ -333,7 +335,7 @@ export function Portfolio() {
 
             <Link className="project-card project-card-marskin" data-reveal="slide" to="/marskin">
               <div className="project-art marskin-art" aria-hidden="true">
-                <img className="marskin-logo" src="/images/marskin-logo.jpg" alt="" width={1920} height={1357} />
+                <img className="marskin-logo" src="/images/marskin-logo.webp" alt="" width={1920} height={1357} />
               </div>
               <div className="project-card-copy">
                 <div>
@@ -355,7 +357,7 @@ export function Portfolio() {
                 Galeria
               </h2>
             </div>
-            <p className="gallery-instruction">Deslize para percorrer a tira. Toque num espaço para ampliar.</p>
+            <p className="gallery-instruction">Deslize para percorrer a tira. Toque numa imagem para ampliar.</p>
           </div>
           <div className="filmstrip" data-reveal="fade">
             <div className="filmstrip-track">
@@ -401,7 +403,7 @@ export function Portfolio() {
               </h2>
               <p className="contact-note">Escreva-me através de um destes canais.</p>
               <div className="contact-links">
-                <a href="https://wa.me/351964689040" target="_blank" rel="noreferrer">
+                <a href="https://wa.me/351964689040?text=Ol%C3%A1%2C%20Deomar.%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostava%20de%20falar%20consigo." target="_blank" rel="noreferrer">
                   <MessageCircle aria-hidden="true" size={19} strokeWidth={1.7} />
                   <span>WhatsApp</span>
                   <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.7} />
